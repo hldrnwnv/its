@@ -11,20 +11,27 @@ public static class ShellSort
         Writes = 0;
     }
 
+
     public static void SortCounted(int[] a, int[] gaps)
     {
         for (int gapIndex = 0; gapIndex < gaps.Length; gapIndex++)
         {
             int gap = gaps[gapIndex];
+
             for (int i = gap; i < a.Length; i++)
             {
                 int temp = a[i];
                 int j = i;
+
                 while (j >= gap)
                 {
+                    Comparisons++;
+
                     if (a[j - gap] > temp)
                     {
                         a[j] = a[j - gap];
+                        Writes++;
+
                         j -= gap;
                     }
                     else
@@ -32,9 +39,11 @@ public static class ShellSort
                         break;
                     }
                 }
+
                 if (j != i)
                 {
                     a[j] = temp;
+                    Writes++;
                 }
             }
         }
