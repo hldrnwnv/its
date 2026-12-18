@@ -22,8 +22,10 @@ public static class ShellSort
                 int j = i;
                 while (j >= gap)
                 {
+                    Comparisons++;
                     if (a[j - gap] > temp)
                     {
+                        Writes++;
                         a[j] = a[j - gap];
                         j -= gap;
                     }
