@@ -12,53 +12,62 @@ public static class ShellSort
     }
 
     public static void SortCounted(int[] a, int[] gaps)
+{
+    for (int gapIndex = 0; gapIndex < gaps.Length; gapIndex++)
     {
-        for (int gapIndex = 0; gapIndex < gaps.Length; gapIndex++)
-        {
-            int gap = gaps[gapIndex];
-            for (int i = gap; i < a.Length; i++)
-            {
-                int temp = a[i];
-                int j = i;
-                while (j >= gap)
-                {
-                    if (a[j - gap] > temp)
-                    {
-                        a[j] = a[j - gap];
-                        j -= gap;
-                    }
-                    else
-                    {
-                        break;
-                    }
-                }
-                if (j != i)
-                {
-                    a[j] = temp;
-                }
-            }
-        }
-    }
+        int gap = gaps[gapIndex];
 
-    public static void SortPlain(int[] a, int[] gaps)
-    {
-        for (int gapIndex = 0; gapIndex < gaps.Length; gapIndex++)
+        for (int i = gap; i < a.Length; i++)
         {
-            int gap = gaps[gapIndex];
-            for (int i = gap; i < a.Length; i++)
+            int temp = a[i];
+            int j = i;
+
+            while (j >= gap)
             {
-                int temp = a[i];
-                int j = i;
-                while (j >= gap && a[j - gap] > temp)
+                Comparisons++;
+
+                if (a[j - gap] > temp)
                 {
                     a[j] = a[j - gap];
+                    Writes++;
                     j -= gap;
                 }
-                if (j != i)
+                else
                 {
-                    a[j] = temp;
+                    break;
                 }
+            }
+
+            if (j != i)
+            {
+                a[j] = temp;
+                Writes++;
             }
         }
     }
+}
+public static void SortPlain(int[] a, int[] gaps)
+{
+    for (int gapIndex = 0; gapIndex < gaps.Length; gapIndex++)
+    {
+        int gap = gaps[gapIndex];
+
+        for (int i = gap; i < a.Length; i++)
+        {
+            int temp = a[i];
+            int j = i;
+
+            while (j >= gap && a[j - gap] > temp)
+            {
+                a[j] = a[j - gap];
+                j -= gap;
+            }
+
+            if (j != i)
+            {
+                a[j] = temp;
+            }
+        }
+    }
+}
 }
