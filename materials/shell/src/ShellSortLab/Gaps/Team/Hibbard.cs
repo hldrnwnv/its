@@ -6,7 +6,7 @@ public static class Hibbard
     {
         List<long> steps = new List<long>();
 
-        for (int k = 1; k <= n; k++)
+        for (int k = 1; k < n; k++)
         {
             steps.Add((long)(Math.Pow(2, k) - 1));
         }

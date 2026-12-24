@@ -1,0 +1,13 @@
+команда	данные	последовательность	n	seed	сравнения	записи
+A	random	hibbard	1024	11	14875	7235
+A	random	hibbard	1024	29	15050	7434
+A	random	hibbard	1024	47	15311	7733
+A	random	hibbard	4096	11	83568	44910
+A	random	hibbard	4096	29	81654	43019
+A	random	hibbard	4096	47	84241	45586
+A	random	hibbard	16384	11	458528	271113
+A	random	hibbard	16384	29	446803	259433
+A	random	hibbard	16384	47	422849	235597
+A	random	hibbard	65536	11	2363212	1482937
+A	random	hibbard	65536	29	2377574	1497390
+A	random	hibbard	65536	47	2284192	1404070

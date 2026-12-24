@@ -37,6 +37,7 @@ public static class ShellSort
                 if (j != i)
                 {
                     a[j] = temp;
+                    Writes++;
                 }
             }
         }
